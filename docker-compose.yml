@@ -1,0 +1,19 @@
+services:
+  darkguard-ai:
+    build: .
+    container_name: darkguard-ai
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - DARKGUARD_HOST=0.0.0.0
+      - DARKGUARD_PORT=8000
+      - DARKGUARD_DB_PATH=/app/data/darkguard.db
+    volumes:
+      - darkguard_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  darkguard_data:

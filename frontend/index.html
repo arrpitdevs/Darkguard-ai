@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DarkGuard AI — Dark Pattern Detector</title>
+  <meta name="description" content="Audit websites, HTML markup, and UX copy for manipulative dark patterns with DarkGuard AI.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#scanner" class="brand" id="brandHome">
+        <img src="../assets/logo.svg" alt="DarkGuard AI" class="brand-logo" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <span class="brand-name">DarkGuard <span class="gradient-text">AI</span></span>
+          <span class="brand-tagline">Ethical UX Auditor</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Main views">
+        <button class="nav-tab active" data-view="scanner" role="tab" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="3"/></svg>
+          Scanner
+        </button>
+        <button class="nav-tab" data-view="history" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+          History &amp; Analytics
+        </button>
+        <button class="nav-tab" data-view="taxonomy" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Taxonomy
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="status-pill" id="engineStatus" title="Backend connection status">
+          <span class="status-dot"></span>
+          <span id="engineStatusText">Connecting...</span>
+        </div>
+        <button class="icon-btn" id="openSettingsBtn" title="Settings &amp; AI API Key" aria-label="Open settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== SCANNER VIEW ==================== -->
+    <section id="view-scanner" class="view active">
+      <div class="hero-strip">
+        <div>
+          <h1>Detect manipulative UX before your users do.</h1>
+          <p class="subtitle">
+            Scan checkout copy, cookie banners, HTML markup, or live web pages against
+            <strong>12 dark pattern categories</strong> mapped to EU DSA, FTC, GDPR &amp; India CCPA 2023.
+          </p>
+        </div>
+        <div class="hero-badges">
+          <span class="chip chip-info">Zero-setup Heuristic AI</span>
+          <span class="chip chip-emerald">Optional Gemini / OpenAI</span>
+        </div>
+      </div>
+
+      <div class="scanner-grid">
+        <!-- Input Panel -->
+        <div class="card input-card">
+          <div class="card-head">
+            <div class="source-tabs" role="tablist" aria-label="Input source type">
+              <button class="source-tab active" data-source="text">UX Copy</button>
+              <button class="source-tab" data-source="html">HTML Markup</button>
+              <button class="source-tab" data-source="url">Live URL</button>
+            </div>
+            <button class="text-btn" id="clearInputBtn" type="button">Clear</button>
+          </div>
+
+          <div class="samples-bar">
+            <span class="samples-label">Try sample:</span>
+            <button class="sample-pill" data-sample="checkout">Checkout Trap</button>
+            <button class="sample-pill" data-sample="subscription">Subscription Maze</button>
+            <button class="sample-pill" data-sample="cookieHtml">Cookie Banner HTML</button>
+            <button class="sample-pill" data-sample="clean">Ethical Copy</button>
+          </div>
+
+          <div id="textInputPane">
+            <label for="scanTitle" class="sr-only">Optional scan title</label>
+            <input type="text" id="scanTitle" class="text-input compact" placeholder="Optional label (e.g., Pricing Page v2)">
+            <label for="contentInput" class="sr-only">Content to analyze</label>
+            <textarea
+              id="contentInput"
+              class="code-textarea"
+              placeholder="Paste website copy, modal dialog text, pricing disclosures, or raw HTML markup here..."
+              spellcheck="false"
+            ></textarea>
+            <div class="input-meta">
+              <span id="charCounter">0 characters · 0 words</span>
+              <span class="hint">Tip: Press Ctrl + Enter to analyze</span>
+            </div>
+          </div>
+
+          <div id="urlInputPane" class="hidden">
+            <label for="urlInput" class="field-label">Public webpage URL</label>
+            <div class="url-row">
+              <span class="url-prefix">URL</span>
+              <input type="url" id="urlInput" class="text-input" placeholder="https://example.com/pricing">
+            </div>
+            <p class="helper-note">
+              DarkGuard AI validates DNS records and blocks private/internal IPs (SSRF protection).
+              Requires the FastAPI backend to be running.
+            </p>
+          </div>
+
+          <div class="scan-controls">
+            <label class="toggle-wrap" title="Use optional Gemini or OpenAI API key for deeper contextual insights and copy rewrites">
+              <input type="checkbox" id="useLlmToggle">
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">AI Deep Review <small id="llmHint">(optional)</small></span>
+            </label>
+
+            <button class="btn btn-primary" id="analyzeBtn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Analyze Now</span>
+            </button>
+          </div>
+
+          <div id="scanError" class="alert alert-error hidden" role="alert"></div>
+        </div>
+
+        <!-- Results Overview Card -->
+        <div class="card results-summary-card" id="summaryCard">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Ready for Audit</h3>
+            <p>Load a sample snippet or paste your own UX copy / HTML markup to inspect manipulation score, regulatory exposure, and ethical rewrites.</p>
+          </div>
+
+          <div id="summaryContent" class="hidden">
+            <div class="summary-top">
+              <div>
+                <div class="summary-kicker" id="resultMetaKicker">AUDIT RESULT</div>
+                <h2 id="resultTitle" class="result-title">Scan Report</h2>
+              </div>
+              <span class="chip chip-muted" id="resultEngineBadge">heuristic</span>
+            </div>
+
+            <div class="gauge-wrap">
+              <div id="riskGaugeMount" class="gauge-mount"></div>
+              <div class="severity-grid">
+                <div class="sev-tile sev-critical">
+                  <span class="sev-val" id="sevCritical">0</span>
+                  <span class="sev-lbl">Critical</span>
+                </div>
+                <div class="sev-tile sev-high">
+                  <span class="sev-val" id="sevHigh">0</span>
+                  <span class="sev-lbl">High</span>
+                </div>
+                <div class="sev-tile sev-medium">
+                  <span class="sev-val" id="sevMedium">0</span>
+                  <span class="sev-lbl">Medium</span>
+                </div>
+                <div class="sev-tile sev-low">
+                  <span class="sev-val" id="sevLow">0</span>
+                  <span class="sev-lbl">Low</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="breakdown-section">
+              <h4>Category Contribution</h4>
+              <div id="categoryBarsMount" class="bars-mount"></div>
+            </div>
+
+            <div class="export-bar">
+              <button class="btn btn-secondary btn-sm" id="exportMdBtn" type="button">Export .md</button>
+              <button class="btn btn-secondary btn-sm" id="exportCsvBtn" type="button">Export .csv</button>
+              <button class="btn btn-secondary btn-sm" id="exportJsonBtn" type="button">Export .json</button>
+              <button class="btn btn-ghost btn-sm" id="copyReportBtn" type="button">Copy Summary</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional LLM Executive Summary -->
+      <div id="llmCard" class="card llm-card hidden">
+        <div class="llm-head">
+          <div class="llm-title-group">
+            <span class="chip chip-purple">AI Deep Review</span>
+            <h3 id="llmProviderTitle">Enhanced Contextual Analysis</h3>
+          </div>
+        </div>
+        <p id="llmExecSummary" class="llm-summary"></p>
+        <div id="llmNotesWrap" class="hidden">
+          <h4>Additional Compliance Nuances</h4>
+          <ul id="llmNotesList" class="llm-notes"></ul>
+        </div>
+        <div id="llmRewriteWrap" class="rewrite-box hidden">
+          <div class="rewrite-head">
+            <span>Recommended Transparent Rewrite</span>
+            <button class="text-btn" id="copyRewriteBtn" type="button">Copy rewrite</button>
+          </div>
+          <p id="llmOverallRewrite"></p>
+        </div>
+        <p id="llmErrorNote" class="helper-note hidden"></p>
+      </div>
+
+      <!-- Detailed Report Section -->
+      <div id="detailsSection" class="details-section hidden">
+        <div class="card">
+          <div class="card-head wrap-head">
+            <h3>Detected Findings <span class="count-pill" id="findingsCountPill">0</span></h3>
+            <div class="filter-pills" id="severityFilter">
+              <button class="filter-pill active" data-sev="all">All</button>
+              <button class="filter-pill" data-sev="critical">Critical</button>
+              <button class="filter-pill" data-sev="high">High</button>
+              <button class="filter-pill" data-sev="medium">Medium</button>
+              <button class="filter-pill" data-sev="low">Low</button>
+            </div>
+          </div>
+          <div id="findingsList" class="findings-list"></div>
+        </div>
+
+        <div class="card" id="highlightedCard">
+          <div class="card-head">
+            <h3>Annotated Source Preview</h3>
+            <span class="hint" id="previewStats">0 words analyzed</span>
+          </div>
+          <div id="highlightedPreview" class="highlighted-preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HISTORY VIEW ==================== -->
+    <section id="view-history" class="view">
+      <div class="section-head">
+        <div>
+          <h1>Scan History &amp; Analytics</h1>
+          <p class="subtitle">Track manipulation scores over time and revisit previous audits.</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-secondary btn-sm" id="refreshHistoryBtn" type="button">Refresh</button>
+          <button class="btn btn-danger btn-sm" id="clearHistoryBtn" type="button">Clear All</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <span class="kpi-label">Total Audits</span>
+          <span class="kpi-value" id="statTotalScans">0</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Average Risk Score</span>
+          <span class="kpi-value" id="statAvgRisk">0.0</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Findings Caught</span>
+          <span class="kpi-value" id="statTotalFindings">0</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">High-Risk Scans (D/F)</span>
+          <span class="kpi-value accent-danger" id="statHighRisk">0</span>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="card">
+          <h3>Risk Grade Distribution</h3>
+          <div id="gradeChartMount" class="bars-mount mt-12"></div>
+        </div>
+        <div class="card">
+          <h3>Most Frequent Tactics</h3>
+          <div id="topCatsChartMount" class="bars-mount mt-12"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head wrap-head">
+          <h3>Recent Scans</h3>
+          <input type="search" id="historySearch" class="text-input compact search-input" placeholder="Search title or URL...">
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Title / Target</th>
+                <th>Source</th>
+                <th>Score</th>
+                <th>Grade</th>
+                <th>Findings</th>
+                <th>When</th>
+                <th class="align-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr><td colspan="7" class="empty-cell">No scans saved yet. Run an audit in the Scanner tab.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAXONOMY VIEW ==================== -->
+    <section id="view-taxonomy" class="view">
+      <div class="section-head">
+        <div>
+          <h1>Dark Pattern Taxonomy</h1>
+          <p class="subtitle">12 manipulative UX categories recognized by DarkGuard AI, with regulatory mappings and ethical alternatives.</p>
+        </div>
+        <input type="search" id="taxonomySearch" class="text-input compact search-input" placeholder="Search categories or regulations...">
+      </div>
+      <div id="taxonomyGrid" class="taxonomy-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>DarkGuard AI v1.0 — Open-source MIT License</span>
+      <span>Heuristic engine runs 100% locally · No data leaves your machine unless you enable LLM review.</span>
+    </div>
+  </footer>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="settingsTitle">Settings &amp; AI Provider</h3>
+        <button class="icon-btn" id="closeSettingsBtn" aria-label="Close settings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="apiBaseInput">Backend API Base URL</label>
+        <input type="url" id="apiBaseInput" class="text-input" placeholder="Leave blank to use current origin">
+        <p class="helper-note">Useful if you open <code>frontend/index.html</code> separately from the FastAPI server (e.g., <code>http://127.0.0.1:8000</code>).</p>
+
+        <div class="divider"></div>
+
+        <label class="field-label" for="llmProviderSelect">Optional LLM Provider</label>
+        <select id="llmProviderSelect" class="text-input">
+          <option value="auto">Auto-detect (Gemini or OpenAI)</option>
+          <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+          <option value="openai">OpenAI (gpt-4o-mini)</option>
+        </select>
+
+        <label class="field-label mt-12" for="llmKeyInput">API Key (optional override)</label>
+        <input type="password" id="llmKeyInput" class="text-input" placeholder="AIza... or sk-...">
+        <p class="helper-note">
+          Stored strictly in your browser's <code>localStorage</code>. Leave blank if you configured keys in the backend <code>.env</code> file.
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost btn-sm" id="clearSettingsBtn" type="button">Reset Defaults</button>
+        <button class="btn btn-primary btn-sm" id="saveSettingsBtn" type="button">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/samples.js"></script>
+  <script src="js/local_engine.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
